@@ -1,0 +1,18 @@
+{
+  "model_type": "PiRNACNN",
+  "best_artifact_run_seed": 42,
+  "threshold_selection": "validation maximum Youden J",
+  "input_channels": [
+    "A",
+    "T",
+    "C",
+    "G",
+    "real_position_mask"
+  ],
+  "length_range": [
+    24,
+    32
+  ],
+  "model_file": "model.pt",
+  "warning": "Predicted probability is conditional on this training distribution; it is not a biological posterior probability of being a piRNA."
+}

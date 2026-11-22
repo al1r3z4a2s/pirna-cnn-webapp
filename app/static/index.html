@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sequence-based prioritization of putative human piRNA candidates using a convolutional neural network." />
+  <title>piRNA-CNN | Human piRNA Candidate Prioritization</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">COMPUTATIONAL RNA GENOMICS</div>
+      <h1>piRNA<span>-CNN</span></h1>
+      <p class="subtitle">Sequence-based prioritization of putative human piRNA candidates</p>
+      <div class="status" id="status">Checking model…</div>
+    </header>
+
+    <section class="grid-2">
+      <article class="card input-card">
+        <div class="card-head">
+          <div>
+            <div class="kicker">01 · INPUT</div>
+            <h2>Submit sequences</h2>
+          </div>
+          <div class="limit">≤ 1,000 seqs · ≤ 2 MB</div>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <div class="upload-icon">↥</div>
+          <strong>Browse a FASTA file</strong>
+          <span>or drag and drop it here</span>
+          <input type="file" id="fileInput" accept=".fa,.fasta,.fna,.txt" aria-label="Choose a FASTA file" />
+          <div class="filename" id="filename">No file selected</div>
+        </div>
+        <div class="or"><span>OR</span></div>
+        <textarea id="sequenceInput" placeholder=">candidate_001
+AGCCTG...
+
+>candidate_002
+TTGAC..." aria-label="Paste FASTA records or one sequence per line"></textarea>
+        <div class="input-foot">
+          <span>Accepted alphabet: A, T, C, G · model length: 24–32 nt</span>
+          <span id="charCount">0 chars</span>
+        </div>
+        <div class="actions">
+          <button class="primary" id="predictBtn">Predict candidates <span>→</span></button>
+          <button class="ghost" id="clearBtn">Clear</button>
+        </div>
+      </article>
+
+      <article class="card guide-card">
+        <div class="kicker">02 · INTERPRETATION</div>
+        <h2>How to read the result</h2>
+        <div class="score-guide">
+          <div class="guide-row"><span class="dot high"></span><div><b>PiRNA-like candidate</b><small>Score ≥ model threshold</small></div></div>
+          <div class="guide-row"><span class="dot low"></span><div><b>Below threshold</b><small>Score below model threshold</small></div></div>
+          <div class="guide-row"><span class="dot invalid"></span><div><b>QC / not scored</b><small>Invalid alphabet or length</small></div></div>
+        </div>
+        <div class="notice">
+          <b>Important:</b> the score is a model ranking signal conditioned on the study's training distribution. It is not a biological posterior probability and does not experimentally confirm a piRNA.
+        </div>
+        <div class="facts" id="modelFacts">
+          <div><span>Model</span><b>Loading…</b></div>
+          <div><span>Threshold</span><b>Loading…</b></div>
+          <div><span>Input window</span><b>24–32 nt</b></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card results-card">
+      <div class="card-head">
+        <div><div class="kicker">03 · RESULTS</div><h2>Prediction table</h2></div>
+        <div class="result-actions"><button class="ghost" id="downloadBtn" disabled>Download CSV ↓</button></div>
+      </div>
+      <div class="summary" id="summary">
+        <div><span>Sequences</span><b id="totalCount">—</b></div>
+        <div><span>Valid</span><b id="validCount">—</b></div>
+        <div><span>Prioritized</span><b id="candidateCount">—</b></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Sequence</th><th>Length</th><th>GC%</th><th>Score</th><th>Classification</th><th>QC</th></tr></thead>
+          <tbody id="tableBody"><tr><td colspan="7" class="empty">Submit sequences to generate predictions.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2 lower">
+      <article class="card ref-card">
+        <div class="kicker">REFERENCE · PAPER</div>
+        <h2>Study reference</h2>
+        <p class="paper-title">Using Convolutional Neural Network for Sequence-Based Prioritization of Human piRNA Candidates</p>
+        <p class="paper-authors">Alireza Mohebbi<sup>1,2,3,4</sup>, Talieh Mostaghimi<sup>3,4</sup>, Mohammad Yasaghi<sup>1,2,5</sup>, Alireza Tahamtan<sup>1,5</sup>, Mina Hassanpour<sup>2,5</sup>, Fatemeh Sana Askari<sup>1,2,5</sup>*</p>
+        <ol class="affiliations">
+          <li>Health Technology Development Center, Golestan University of Medical Sciences, Gorgan, Iran</li>
+          <li>Vista Aria Rena Gene Inc., Golestan University of Medical Sciences, Gorgan, Iran</li>
+          <li>Student Research Committee, School of Medicine, Iran University of Medical Sciences, Tehran, Iran</li>
+          <li>Department of Virology, School of Medicine, Iran University of Medical Sciences, Tehran, Iran</li>
+          <li>Department of Microbiology, School of Medicine, Golestan University of Medical Sciences, Gorgan, Iran</li>
+        </ol>
+        <p class="correspondence"><b>* Correspondence:</b> Fatemeh Sana Askari · Health Technology Development Center, Golestan University of Medical Sciences, Gorgan, Iran · <a href="mailto:F.Sana.Askari@gmail.com">F.Sana.Askari@gmail.com</a> · Tel: +98 936 991 5940</p>
+        <p class="paper-note"><b>Short title:</b> Deep Learning for piRNA Prioritization</p>
+        <div class="citation-box">Mohebbi A, Mostaghimi T, Yasaghi M, Tahamtan A, Hassanpour M, Sana Askari F. Using Convolutional Neural Network for Sequence-Based Prioritization of Human piRNA Candidates. Manuscript under review.</div>
+        <p class="paper-note">This manuscript is under review and has not yet been published. No DOI or final publication details are currently available.</p>
+      </article>
+      <article class="card about-card">
+        <div class="kicker">ABOUT</div>
+        <h2>Research software</h2>
+        <p>Designed for lightweight deployment on modest servers. Input size is intentionally limited to keep CPU inference responsive and reproducible.</p>
+        <p class="paper-note">Submitted sequences are processed in memory for prediction; this application does not include a database or a feature that intentionally saves submitted sequences. The hosting provider may still process operational request logs.</p>
+        <div class="copyright">© 2026 Vista Aria Rena Gene Inc. All rights reserved.</div>
+        <div class="credit">Web application implementation developed with assistance from GPT.</div>
+      </article>
+    </section>
+
+    <footer>piRNA-CNN · researcher tool · Human sequence prioritization</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
